@@ -1,4 +1,4 @@
-import { API_BASE } from '../../utils/config';
+import { API_BASE } from '../utils/config';
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
