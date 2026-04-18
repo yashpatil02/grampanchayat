@@ -35,26 +35,47 @@ export default function AdminLogin() {
         <div className="absolute top-0 left-0 w-72 h-72 bg-orange-500/10 rounded-full -translate-x-1/2 -translate-y-1/2"/>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full translate-x-1/3 translate-y-1/3"/>
 
-        <div className="relative z-10 text-center">
-          <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+        {/* Village background image */}
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80"
+            alt="village"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-950/85 via-blue-900/80 to-indigo-900/85"/>
+        </div>
+
+        <div className="relative z-10 text-center px-8">
+          <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl ring-4 ring-orange-400/40">
             <span className="text-orange-600 font-bold text-4xl">GP</span>
           </div>
-          <h1 className="text-white text-4xl font-bold mb-3">ग्रामपंचायत</h1>
-          <p className="text-blue-200 text-lg mb-8">
-            {lang === 'mr' ? 'ग्रामपंचायत प्रशासन प्रणाली' : 'Grampanchayat Administration System'}
+          <h1 className="text-white text-4xl font-bold mb-2">ग्रामपंचायत</h1>
+          <p className="text-orange-300 font-semibold text-lg mb-2">
+            {lang === 'mr' ? 'कापशी ग्रामपंचायत' : 'Kapshi Grampanchayat'}
           </p>
-          <div className="space-y-4 text-left">
+          <p className="text-blue-200 text-sm mb-10">
+            {lang === 'mr' ? 'तालुका कारंजा · जिल्हा वाशिम · महाराष्ट्र' : 'Taluka Karanja · Dist. Washim · Maharashtra'}
+          </p>
+
+          <div className="grid grid-cols-2 gap-4 text-left">
             {[
-              lang === 'mr' ? '📋 सर्व माहिती एकाच ठिकाणी' : '📋 All information in one place',
-              lang === 'mr' ? '🔒 सुरक्षित प्रशासन प्रणाली' : '🔒 Secure administration system',
-              lang === 'mr' ? '📱 मोबाईल अनुकूल डिझाईन' : '📱 Mobile-friendly design',
-              lang === 'mr' ? '🌐 मराठी व इंग्रजी भाषा' : '🌐 Marathi & English support',
+              { icon: '🌾', mr: 'शेती व विकास', en: 'Agriculture & Development' },
+              { icon: '💧', mr: 'पाणी पुरवठा', en: 'Water Supply' },
+              { icon: '🏫', mr: 'शिक्षण सेवा', en: 'Education Services' },
+              { icon: '🛣️', mr: 'रस्ते व पायाभूत', en: 'Roads & Infrastructure' },
+              { icon: '🏥', mr: 'आरोग्य सेवा', en: 'Health Services' },
+              { icon: '📜', mr: 'शासकीय योजना', en: 'Govt. Schemes' },
             ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3">
-                <span className="text-sm text-blue-100">{item}</span>
+              <div key={i} className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
+                <span className="text-xl">{item.icon}</span>
+                <span className="text-sm text-blue-100 font-medium">{lang === 'mr' ? item.mr : item.en}</span>
               </div>
             ))}
           </div>
+
+          <p className="text-blue-300/60 text-xs mt-10">
+            © {new Date().getFullYear()} {lang === 'mr' ? 'ग्रामपंचायत प्रशासन प्रणाली' : 'Grampanchayat Administration System'}
+          </p>
         </div>
       </div>
 
@@ -106,7 +127,7 @@ export default function AdminLogin() {
                     type="email" required value={form.email}
                     onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all bg-gray-50 focus:bg-white"
-                    placeholder="admin@grampanchayat.gov.in"
+                    placeholder={lang === 'mr' ? 'तुमचा ईमेल टाका' : 'Enter your email'}
                   />
                 </div>
               </div>
@@ -140,7 +161,7 @@ export default function AdminLogin() {
             <div className="mt-6 pt-5 border-t border-gray-100 flex items-center justify-center gap-2">
               <FiShield size={12} className="text-gray-300"/>
               <p className="text-gray-400 text-xs">
-                {lang === 'mr' ? 'सुरक्षित लॉगिन' : 'Secure login'} · admin@grampanchayat.gov.in / admin123
+                {lang === 'mr' ? 'सुरक्षित प्रशासन प्रणाली' : 'Secure Administration System'}
               </p>
             </div>
           </div>
