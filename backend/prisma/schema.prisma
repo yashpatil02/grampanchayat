@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GrampanchayatInfo {
+  id               Int      @id @default(autoincrement())
+  name_mr          String
+  name_en          String
+  taluka_mr        String
+  taluka_en        String
+  district_mr      String
+  district_en      String
+  state_mr         String
+  state_en         String
+  pincode          String
+  phone            String?
+  email            String?
+  address_mr       String?
+  address_en       String?
+  established_year String?
+  total_population Int?
+  total_households Int?
+  total_area       String?
+  digital_gp_id    String?
+  total_voters     Int?
+  ward_count       Int?
+  total_property   Int?
+  male_voters      Int?
+  female_voters    Int?
+  facebook_link    String?
+  instagram_link   String?
+  hero_image       String?
+  logo             String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Member {
+  id        Int      @id @default(autoincrement())
+  name_mr   String
+  name_en   String
+  post_mr   String
+  post_en   String
+  category  String
+  ward_no   Int?
+  phone     String?
+  photo     String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Scheme {
+  id             Int       @id @default(autoincrement())
+  title_mr       String
+  title_en       String
+  description_mr String
+  description_en String
+  category       String
+  beneficiary    String?
+  amount         String?
+  deadline       DateTime?
+  document_url   String?
+  image          String?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model News {
+  id           Int      @id @default(autoincrement())
+  title_mr     String
+  title_en     String
+  content_mr   String
+  content_en   String
+  category     String   @default("news")
+  image        String?
+  document_url String?
+  publishedAt  DateTime @default(now())
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Gallery {
+  id         Int       @id @default(autoincrement())
+  title_mr   String
+  title_en   String
+  image      String
+  category   String    @default("general")
+  event_date DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Document {
+  id       Int      @id @default(autoincrement())
+  title_mr String
+  title_en String
+  category String
+  file_url String
+  file_type String?
+  year     String?
+  isPublic Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Complaint {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  subject   String
+  message   String
+  status    String   @default("pending")
+  response  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  text_mr   String
+  text_en   String
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Suvichar {
+  id        Int      @id @default(autoincrement())
+  text      String
+  author    String?
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Slider {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  type      String   @default("image")
+  url       String
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Leadership {
+  id          Int      @id @default(autoincrement())
+  name        String
+  post        String
+  constituency String?
+  phone       String?
+  photo       String?
+  level       String   @default("district")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model UpiInfo {
+  id                   Int      @id @default(autoincrement())
+  household_upi_id     String?
+  household_account    String?
+  water_upi_id         String?
+  water_account        String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model PostMaster {
+  id        Int      @id @default(autoincrement())
+  name      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DevelopmentWork {
+  id            Int      @id @default(autoincrement())
+  scheme_name   String
+  work_name     String
+  approved_fund String?
+  spent_fund    String?
+  status        String   @default("ongoing")
+  year          String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model GpEvent {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  event_date  DateTime?
+  image       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Award {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  year_range  String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DistinguishedPerson {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String?
+  photo     String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmergencyContact {
+  id         Int      @id @default(autoincrement())
+  department String
+  mobile     String?
+  telephone  String?
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model School {
+  id              Int      @id @default(autoincrement())
+  name            String
+  address         String?
+  principal_name  String?
+  principal_photo String?
+  school_photo    String?
+  boys            Int?
+  girls           Int?
+  teachers        Int?
+  established     String?
+  phone           String?
+  email           String?
+  management_type String?
+  medium          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AdminDivision {
+  id        Int      @id @default(autoincrement())
+  gat_name  String
+  gan_one   String?
+  gan_two   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AdminOfficer {
+  id         Int      @id @default(autoincrement())
+  name       String
+  mobile     String?
+  telephone  String?
+  department String?
+  post       String?
+  photo      String?
+  isActive   Boolean  @default(true)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
