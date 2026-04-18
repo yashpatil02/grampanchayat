@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -73,7 +74,7 @@ function NewsForm({ initial, onSave, onClose, t, lang }) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">{t.admin.image}</label>
-              {initial?.image && <img src={`http://localhost:5000${initial.image}`} alt="" className="w-20 h-14 object-cover rounded mb-2"/>}
+              {initial?.image && <img src={`${API_BASE}${initial.image}`} alt="" className="w-20 h-14 object-cover rounded mb-2"/>}
               <input type="file" accept="image/*" onChange={e => setImage(e.target.files[0])} className="text-sm text-gray-500"/>
             </div>
             <div>

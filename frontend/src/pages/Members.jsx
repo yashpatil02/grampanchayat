@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { useLang } from '../context/LanguageContext';
 import api from '../utils/api';
@@ -58,7 +59,7 @@ export default function Members() {
               <div key={m.id} className="card p-5 text-center group hover:-translate-y-2 transition-transform duration-300">
                 <div className="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-4 border-orange-100 group-hover:border-orange-400 transition-colors shadow-md">
                   {m.photo
-                    ? <img src={`http://localhost:5000${m.photo}`} alt={m.name_en} className="w-full h-full object-cover"/>
+                    ? <img src={`${API_BASE}${m.photo}`} alt={m.name_en} className="w-full h-full object-cover"/>
                     : <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-2xl font-bold">
                         {(lang === 'mr' ? m.name_mr : m.name_en)[0]}
                       </div>

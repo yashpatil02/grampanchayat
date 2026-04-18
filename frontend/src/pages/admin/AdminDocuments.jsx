@@ -131,7 +131,7 @@ export default function AdminDocuments() {
                     <td className="px-5 py-3 text-gray-600">{d.year || '-'}</td>
                     <td className="px-5 py-3">
                       <div className="flex items-center justify-center gap-2">
-                        <a href={`http://localhost:5000${d.file_url}`} target="_blank" rel="noopener noreferrer" className="text-green-600 hover:text-green-700 p-1.5 hover:bg-green-50 rounded"><FiDownload size={15}/></a>
+                        <a href={`${API_BASE}${d.file_url}`} target="_blank" rel="noopener noreferrer" className="text-green-600 hover:text-green-700 p-1.5 hover:bg-green-50 rounded"><FiDownload size={15}/></a>
                         <button onClick={() => handleDelete(d.id)} className="text-red-500 hover:text-red-600 p-1.5 hover:bg-red-50 rounded"><FiTrash2 size={15}/></button>
                       </div>
                     </td>

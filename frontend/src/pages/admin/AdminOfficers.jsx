@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -34,7 +35,7 @@ function OfficerForm({ initial, posts, onSave, onClose, t }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="label">फोटो</label>
-            {initial?.photo && <img src={`http://localhost:5000/${initial.photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
+            {initial?.photo && <img src={`${API_BASE}${API_BASE}/${initial.photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
             <input type="file" accept="image/*" className="input-field" onChange={e => setPhoto(e.target.files[0])}/>
           </div>
           <div>
@@ -140,7 +141,7 @@ export default function AdminOfficers() {
                   <tr key={item.id} className="border-b last:border-0 hover:bg-gray-50">
                     <td className="px-5 py-3">
                       {item.photo
-                        ? <img src={`http://localhost:5000/${item.photo}`} className="w-10 h-10 object-cover rounded-full"/>
+                        ? <img src={`${API_BASE}${API_BASE}/${item.photo}`} className="w-10 h-10 object-cover rounded-full"/>
                         : <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 font-bold">{item.name?.[0]}</div>
                       }
                     </td>

@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
@@ -163,7 +164,7 @@ export default function Header() {
             <Link to="/" className="flex items-center gap-3">
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md shrink-0">
                 {info?.logo
-                  ? <img src={`http://localhost:5000${info.logo}`} alt="Logo" className="w-9 h-9 rounded-full object-cover"/>
+                  ? <img src={`${API_BASE}${info.logo}`} alt="Logo" className="w-9 h-9 rounded-full object-cover"/>
                   : <span className="text-orange-600 font-bold text-base">GP</span>
                 }
               </div>
@@ -247,7 +248,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow shrink-0">
               {info?.logo
-                ? <img src={`http://localhost:5000${info.logo}`} alt="Logo" className="w-8 h-8 rounded-full object-cover"/>
+                ? <img src={`${API_BASE}${info.logo}`} alt="Logo" className="w-8 h-8 rounded-full object-cover"/>
                 : <span className="text-orange-600 font-bold text-sm">GP</span>
               }
             </div>

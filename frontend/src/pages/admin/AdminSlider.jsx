@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -115,7 +116,7 @@ export default function AdminSlider() {
             {items.map(item => (
               <div key={item.id} className="relative group rounded-xl overflow-hidden bg-gray-100 shadow-sm border">
                 {item.type === 'image'
-                  ? <img src={`http://localhost:5000${item.url}`} alt={item.title} className="w-full aspect-video object-cover"/>
+                  ? <img src={`${API_BASE}${item.url}`} alt={item.title} className="w-full aspect-video object-cover"/>
                   : (
                     <div className="w-full aspect-video bg-gray-800 flex items-center justify-center">
                       <FiVideo size={32} className="text-white opacity-60"/>

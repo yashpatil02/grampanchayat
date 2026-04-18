@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -57,7 +58,7 @@ function PersonForm({ initial, onSave, onClose, t, lang }) {
           </div>
           <div>
             <label className="label">फोटो</label>
-            {initial?.photo && <img src={`http://localhost:5000/${initial.photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
+            {initial?.photo && <img src={`${API_BASE}${API_BASE}/${initial.photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
             <input type="file" accept="image/*" className="input-field" onChange={e => setPhoto(e.target.files[0])}/>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -117,7 +118,7 @@ export default function AdminDistinguishedPersons() {
         {loading ? <p className="col-span-4 p-8 text-center text-gray-400">{t.admin.loading}</p> : items.map(item => (
           <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 flex flex-col items-center text-center">
             {item.photo
-              ? <img src={`http://localhost:5000/${item.photo}`} className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-gray-100"/>
+              ? <img src={`${API_BASE}${API_BASE}/${item.photo}`} className="w-20 h-20 object-cover rounded-full mb-3 border-2 border-gray-100"/>
               : <div className="w-20 h-20 rounded-full bg-gray-100 mb-3 flex items-center justify-center text-gray-400 text-2xl font-bold">{item.name?.[0]}</div>
             }
             <p className="font-semibold text-gray-800 text-sm">{item.name}</p>

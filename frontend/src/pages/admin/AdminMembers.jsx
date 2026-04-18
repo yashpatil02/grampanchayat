@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -76,7 +77,7 @@ function MemberForm({ initial, onSave, onClose, t, lang }) {
           </div>
           <div>
             <label className="label">{t.admin.photo}</label>
-            {initial?.photo && <img src={`http://localhost:5000${initial.photo}`} alt="" className="w-16 h-16 rounded-full object-cover mb-2"/>}
+            {initial?.photo && <img src={`${API_BASE}${initial.photo}`} alt="" className="w-16 h-16 rounded-full object-cover mb-2"/>}
             <input type="file" accept="image/*" onChange={e => setPhoto(e.target.files[0])} className="block w-full text-sm text-gray-500"/>
           </div>
           <div className="flex items-center gap-2">
@@ -149,7 +150,7 @@ export default function AdminMembers() {
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-full overflow-hidden bg-orange-100 shrink-0">
                             {m.photo
-                              ? <img src={`http://localhost:5000${m.photo}`} alt="" className="w-full h-full object-cover"/>
+                              ? <img src={`${API_BASE}${m.photo}`} alt="" className="w-full h-full object-cover"/>
                               : <div className="w-full h-full flex items-center justify-center text-orange-600 font-bold text-sm">{m.name_en[0]}</div>
                             }
                           </div>

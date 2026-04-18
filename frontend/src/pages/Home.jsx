@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
@@ -44,7 +45,7 @@ function NewsCard({ item, lang }) {
     <Link to={`/news/${item.id}`} className="card p-3 md:p-5 flex gap-3 md:gap-4 group hover:-translate-y-1 transition-transform duration-300">
       <div className="w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden shrink-0 bg-gray-100">
         {item.image
-          ? <img src={`http://localhost:5000${item.image}`} alt="" className="w-full h-full object-cover" />
+          ? <img src={`${API_BASE}${item.image}`} alt="" className="w-full h-full object-cover" />
           : <div className="w-full h-full flex items-center justify-center text-gray-400"><FiAlertCircle size={28}/></div>
         }
       </div>
@@ -66,7 +67,7 @@ function MemberCard({ member, lang }) {
     <div className="card p-3 md:p-5 text-center group hover:-translate-y-2 transition-transform duration-300">
       <div className="w-16 h-16 md:w-24 md:h-24 mx-auto rounded-full overflow-hidden mb-2 md:mb-4 border-4 border-orange-100 group-hover:border-orange-400 transition-colors shadow-md">
         {member.photo
-          ? <img src={`http://localhost:5000${member.photo}`} alt={member.name_en} className="w-full h-full object-cover"/>
+          ? <img src={`${API_BASE}${member.photo}`} alt={member.name_en} className="w-full h-full object-cover"/>
           : <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-2xl font-bold">
               {(lang === 'mr' ? member.name_mr : member.name_en)[0]}
             </div>
@@ -123,7 +124,7 @@ export default function Home() {
   const nextSlide = () => setSlideIdx(i => (i + 1) % activeSlides.length);
 
   const getSlideUrl = slide =>
-    slide.url?.startsWith('http') ? slide.url : `http://localhost:5000${slide.url}`;
+    slide.url?.startsWith('http') ? slide.url : `${slide.url}`;
 
   const gp_name = info ? (lang === 'mr' ? info.name_mr : info.name_en) : '';
 
@@ -347,7 +348,7 @@ export default function Home() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {gallery.map(item => (
                 <div key={item.id} className="relative overflow-hidden rounded-xl shadow-md group aspect-square bg-gray-200">
-                  <img src={`http://localhost:5000${item.image}`} alt={item.title_en}
+                  <img src={`${API_BASE}${item.image}`} alt={item.title_en}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-end">
                     <p className="text-white text-sm font-semibold p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">

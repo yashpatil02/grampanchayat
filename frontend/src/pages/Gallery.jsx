@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { useLang } from '../context/LanguageContext';
 import api from '../utils/api';
@@ -61,7 +62,7 @@ export default function Gallery() {
             {filtered.map((item, idx) => (
               <div key={item.id} className="break-inside-avoid cursor-pointer group relative overflow-hidden rounded-xl shadow-md"
                 onClick={() => setLightbox(idx)}>
-                <img src={`http://localhost:5000${item.image}`} alt={item.title_en}
+                <img src={`${API_BASE}${item.image}`} alt={item.title_en}
                   className="w-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-end">
                   <div className="p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -81,7 +82,7 @@ export default function Gallery() {
           <button className="absolute top-4 right-4 text-white text-2xl hover:text-gray-300 z-10" onClick={() => setLightbox(null)}><FiX size={32}/></button>
           <button className="absolute left-4 text-white hover:text-gray-300 z-10" onClick={e => { e.stopPropagation(); prev(); }}><FiChevronLeft size={48}/></button>
           <button className="absolute right-4 text-white hover:text-gray-300 z-10" onClick={e => { e.stopPropagation(); next(); }}><FiChevronRight size={48}/></button>
-          <img src={`http://localhost:5000${filtered[lightbox]?.image}`} alt=""
+          <img src={`${API_BASE}${filtered[lightbox]?.image}`} alt=""
             className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl"
             onClick={e => e.stopPropagation()}/>
           <div className="absolute bottom-4 text-white text-center">

@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -52,7 +53,7 @@ function AwardForm({ initial, onSave, onClose, t }) {
           </div>
           <div>
             <label className="label">फोटो</label>
-            {initial?.image && <img src={`http://localhost:5000/${initial.image}`} className="w-24 h-16 object-cover rounded mb-2"/>}
+            {initial?.image && <img src={`${API_BASE}${API_BASE}/${initial.image}`} className="w-24 h-16 object-cover rounded mb-2"/>}
             <input type="file" accept="image/*" className="input-field" onChange={e => setImage(e.target.files[0])}/>
           </div>
           <div className="flex gap-3 pt-2">
@@ -112,7 +113,7 @@ export default function AdminAwards() {
                 {items.map(item => (
                   <tr key={item.id} className="border-b last:border-0 hover:bg-gray-50">
                     <td className="px-5 py-3">
-                      {item.image ? <img src={`http://localhost:5000/${item.image}`} className="w-14 h-10 object-cover rounded"/> : <div className="w-14 h-10 bg-gray-100 rounded flex items-center justify-center text-gray-300 text-xs">--</div>}
+                      {item.image ? <img src={`${API_BASE}${API_BASE}/${item.image}`} className="w-14 h-10 object-cover rounded"/> : <div className="w-14 h-10 bg-gray-100 rounded flex items-center justify-center text-gray-300 text-xs">--</div>}
                     </td>
                     <td className="px-5 py-3">
                       <p className="font-medium text-gray-800">{item.name}</p>

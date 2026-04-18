@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { useLang } from '../context/LanguageContext';
@@ -31,7 +32,7 @@ export default function Schools() {
             {items.map(item => (
               <div key={item.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                 {item.school_photo && (
-                  <img src={`http://localhost:5000/${item.school_photo}`} alt={item.name} className="w-full h-44 object-cover"/>
+                  <img src={`${API_BASE}${API_BASE}/${item.school_photo}`} alt={item.name} className="w-full h-44 object-cover"/>
                 )}
                 <div className="p-6">
                   <div className="flex justify-between items-start gap-3">
@@ -45,7 +46,7 @@ export default function Schools() {
                       </div>
                     </div>
                     {item.principal_photo && (
-                      <img src={`http://localhost:5000/${item.principal_photo}`} alt={item.principal_name} className="w-14 h-14 object-cover rounded-full border-2 border-gray-100 shrink-0"/>
+                      <img src={`${API_BASE}${API_BASE}/${item.principal_photo}`} alt={item.principal_name} className="w-14 h-14 object-cover rounded-full border-2 border-gray-100 shrink-0"/>
                     )}
                   </div>
 

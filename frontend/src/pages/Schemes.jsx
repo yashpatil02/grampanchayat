@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
@@ -93,7 +94,7 @@ function GovtSchemes({ lang, t }) {
             <div key={s.id} className={`card border-t-4 ${catBorder(s.category)} overflow-hidden group`} style={{transition:'all 0.3s'}}>
               {s.image && (
                 <div className="h-44 overflow-hidden bg-gray-100">
-                  <img src={`http://localhost:5000${s.image}`} alt=""
+                  <img src={`${API_BASE}${s.image}`} alt=""
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                 </div>
               )}
@@ -128,7 +129,7 @@ function GovtSchemes({ lang, t }) {
                 </div>
                 <div className="mt-4 flex gap-2 items-center">
                   {s.document_url && (
-                    <a href={`http://localhost:5000${s.document_url}`} target="_blank" rel="noopener noreferrer"
+                    <a href={`${API_BASE}${s.document_url}`} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-1 text-xs text-gray-500 hover:text-orange-600 transition-colors border border-gray-200 px-3 py-1.5 rounded-full">
                       <FiDownload size={12}/> PDF
                     </a>

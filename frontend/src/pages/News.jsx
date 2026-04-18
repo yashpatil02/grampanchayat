@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
@@ -77,7 +78,7 @@ export default function News() {
               <div key={item.id} className="card overflow-hidden group hover:-translate-y-1 transition-transform">
                 {item.image && (
                   <div className="h-44 overflow-hidden bg-gray-100">
-                    <img src={`http://localhost:5000${item.image}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                    <img src={`${API_BASE}${item.image}`} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                   </div>
                 )}
                 <div className="p-5">
@@ -98,7 +99,7 @@ export default function News() {
                       {t.common.readMore} →
                     </Link>
                     {item.document_url && (
-                      <a href={`http://localhost:5000${item.document_url}`} target="_blank" rel="noopener noreferrer"
+                      <a href={`${API_BASE}${item.document_url}`} target="_blank" rel="noopener noreferrer"
                         className="flex items-center gap-1 text-sm text-gray-500 hover:text-orange-600 transition-colors">
                         <FiDownload size={14}/> PDF
                       </a>

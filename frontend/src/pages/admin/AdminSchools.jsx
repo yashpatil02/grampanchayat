@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -66,12 +67,12 @@ function SchoolForm({ initial, onSave, onClose, t }) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">मुख्याध्यापकाचा फोटो</label>
-              {initial?.principal_photo && <img src={`http://localhost:5000/${initial.principal_photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
+              {initial?.principal_photo && <img src={`${API_BASE}${API_BASE}/${initial.principal_photo}`} className="w-16 h-16 object-cover rounded-full mb-2"/>}
               <input type="file" accept="image/*" className="input-field" onChange={e => setPrincipalPhoto(e.target.files[0])}/>
             </div>
             <div>
               <label className="label">शाळेचा फोटो</label>
-              {initial?.school_photo && <img src={`http://localhost:5000/${initial.school_photo}`} className="w-24 h-16 object-cover rounded mb-2"/>}
+              {initial?.school_photo && <img src={`${API_BASE}${API_BASE}/${initial.school_photo}`} className="w-24 h-16 object-cover rounded mb-2"/>}
               <input type="file" accept="image/*" className="input-field" onChange={e => setSchoolPhoto(e.target.files[0])}/>
             </div>
           </div>
@@ -119,7 +120,7 @@ export default function AdminSchools() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {loading ? <p className="col-span-2 p-8 text-center text-gray-400">{t.admin.loading}</p> : items.map(item => (
           <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            {item.school_photo && <img src={`http://localhost:5000/${item.school_photo}`} className="w-full h-32 object-cover"/>}
+            {item.school_photo && <img src={`${API_BASE}${API_BASE}/${item.school_photo}`} className="w-full h-32 object-cover"/>}
             <div className="p-4">
               <div className="flex justify-between items-start">
                 <div>
@@ -136,7 +137,7 @@ export default function AdminSchools() {
                   </div>
                   {item.principal_name && <p className="text-xs text-gray-500 mt-1">मुख्याध्यापक: {item.principal_name}</p>}
                 </div>
-                {item.principal_photo && <img src={`http://localhost:5000/${item.principal_photo}`} className="w-12 h-12 object-cover rounded-full border-2 border-gray-100 ml-2"/>}
+                {item.principal_photo && <img src={`${API_BASE}${API_BASE}/${item.principal_photo}`} className="w-12 h-12 object-cover rounded-full border-2 border-gray-100 ml-2"/>}
               </div>
               <div className="flex gap-2 mt-3 pt-3 border-t border-gray-100">
                 <button onClick={() => { setEditItem(item); setShowForm(true); }} className="text-blue-600 hover:text-blue-700 p-1.5 hover:bg-blue-50 rounded"><FiEdit size={15}/></button>

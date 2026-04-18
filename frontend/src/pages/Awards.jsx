@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { useLang } from '../context/LanguageContext';
@@ -31,7 +32,7 @@ export default function Awards() {
             {items.map(item => (
               <div key={item.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                 {item.image
-                  ? <img src={`http://localhost:5000/${item.image}`} alt={item.name} className="w-full h-44 object-cover"/>
+                  ? <img src={`${API_BASE}${API_BASE}/${item.image}`} alt={item.name} className="w-full h-44 object-cover"/>
                   : <div className="w-full h-44 bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center"><FiAward size={48} className="text-yellow-400"/></div>
                 }
                 <div className="p-5">

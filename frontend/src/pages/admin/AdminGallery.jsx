@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -98,7 +99,7 @@ export default function AdminGallery() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {gallery.map(item => (
               <div key={item.id} className="relative group aspect-square rounded-xl overflow-hidden bg-gray-100 shadow-sm">
-                <img src={`http://localhost:5000${item.image}`} alt={item.title_en} className="w-full h-full object-cover"/>
+                <img src={`${API_BASE}${item.image}`} alt={item.title_en} className="w-full h-full object-cover"/>
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all flex flex-col items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                   <p className="text-white text-xs text-center px-2">{lang === 'mr' ? item.title_mr : item.title_en}</p>
                   <button onClick={() => handleDelete(item.id)} className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors">

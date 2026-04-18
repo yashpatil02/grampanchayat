@@ -111,7 +111,7 @@ export default function Documents() {
                         {new Date(doc.createdAt).toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN')}
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <a href={`http://localhost:5000${doc.file_url}`} target="_blank" rel="noopener noreferrer"
+                        <a href={`${API_BASE}${doc.file_url}`} target="_blank" rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium text-sm">
                           <FiDownload size={14}/> {t.common.download}
                         </a>

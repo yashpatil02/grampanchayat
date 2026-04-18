@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useAuth } from '../../context/AuthContext';
@@ -87,12 +88,12 @@ export default function AdminSettings() {
           <div className="md:col-span-2"><label className="label">{lbl('पत्ता (इंग्रजी)', 'Address (English)')}</label><textarea rows={2} className="input-field resize-none" value={form.address_en || ''} onChange={e => f('address_en', e.target.value)}/></div>
           <div>
             <label className="label">{t.admin.heroImage}</label>
-            {info?.hero_image && <img src={`http://localhost:5000${info.hero_image}`} alt="" className="w-32 h-20 object-cover rounded-lg mb-2"/>}
+            {info?.hero_image && <img src={`${API_BASE}${info.hero_image}`} alt="" className="w-32 h-20 object-cover rounded-lg mb-2"/>}
             <input type="file" accept="image/*" onChange={e => setHeroImage(e.target.files[0])} className="text-sm text-gray-500"/>
           </div>
           <div>
             <label className="label">{t.admin.logo}</label>
-            {info?.logo && <img src={`http://localhost:5000${info.logo}`} alt="" className="w-16 h-16 object-cover rounded-full mb-2"/>}
+            {info?.logo && <img src={`${API_BASE}${info.logo}`} alt="" className="w-16 h-16 object-cover rounded-full mb-2"/>}
             <input type="file" accept="image/*" onChange={e => setLogo(e.target.files[0])} className="text-sm text-gray-500"/>
           </div>
         </div>

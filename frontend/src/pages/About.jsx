@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { useLang } from '../context/LanguageContext';
 import api from '../utils/api';
@@ -152,7 +153,7 @@ export default function About() {
                 <div key={leader.id} className="card p-4 text-center hover:-translate-y-1 transition-transform">
                   <div className="w-20 h-20 mx-auto rounded-full overflow-hidden mb-3 border-3 border-blue-100 shadow">
                     {leader.photo
-                      ? <img src={`http://localhost:5000${leader.photo}`} alt={leader.name} className="w-full h-full object-cover"/>
+                      ? <img src={`${API_BASE}${leader.photo}`} alt={leader.name} className="w-full h-full object-cover"/>
                       : <div className="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-xl font-bold">{leader.name[0]}</div>
                     }
                   </div>
@@ -181,7 +182,7 @@ export default function About() {
                 <div key={officer.id} className="card p-4 text-center hover:-translate-y-1 transition-transform">
                   <div className="w-20 h-20 mx-auto rounded-full overflow-hidden mb-3 border-2 border-orange-100 shadow">
                     {officer.photo
-                      ? <img src={`http://localhost:5000/${officer.photo}`} alt={officer.name} className="w-full h-full object-cover"/>
+                      ? <img src={`${API_BASE}${API_BASE}/${officer.photo}`} alt={officer.name} className="w-full h-full object-cover"/>
                       : <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-xl font-bold">{officer.name?.[0]}</div>
                     }
                   </div>

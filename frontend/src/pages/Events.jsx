@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { useLang } from '../context/LanguageContext';
@@ -35,7 +36,7 @@ export default function Events() {
             {items.map(item => (
               <div key={item.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                 {item.image
-                  ? <img src={`http://localhost:5000/${item.image}`} alt={item.name} className="w-full h-48 object-cover"/>
+                  ? <img src={`${API_BASE}${API_BASE}/${item.image}`} alt={item.name} className="w-full h-48 object-cover"/>
                   : <div className="w-full h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center"><FiCalendar size={40} className="text-green-400"/></div>
                 }
                 <div className="p-5">

@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -68,7 +69,7 @@ function LeadershipForm({ initial, onSave, onClose, t, posts }) {
           </div>
           <div>
             <label className="label">{t.admin.photo}</label>
-            {initial?.photo && <img src={`http://localhost:5000${initial.photo}`} alt="" className="w-16 h-16 rounded-full object-cover mb-2"/>}
+            {initial?.photo && <img src={`${API_BASE}${initial.photo}`} alt="" className="w-16 h-16 rounded-full object-cover mb-2"/>}
             <input type="file" accept="image/*" onChange={e => setPhoto(e.target.files[0])} className="text-sm text-gray-500 w-full"/>
           </div>
           <div className="flex items-center gap-2">
@@ -157,7 +158,7 @@ export default function AdminLeadership() {
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-full overflow-hidden bg-blue-100 shrink-0">
                           {item.photo
-                            ? <img src={`http://localhost:5000${item.photo}`} alt="" className="w-full h-full object-cover"/>
+                            ? <img src={`${API_BASE}${item.photo}`} alt="" className="w-full h-full object-cover"/>
                             : <div className="w-full h-full flex items-center justify-center text-blue-600 font-bold text-sm">{item.name[0]}</div>
                           }
                         </div>

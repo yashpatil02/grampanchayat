@@ -1,3 +1,4 @@
+import { API_BASE } from '../../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../../utils/api';
 import { useLang } from '../../context/LanguageContext';
@@ -46,7 +47,7 @@ function EventForm({ initial, onSave, onClose, t }) {
           </div>
           <div>
             <label className="label">फोटो</label>
-            {initial?.image && <img src={`http://localhost:5000/${initial.image}`} className="w-24 h-16 object-cover rounded mb-2"/>}
+            {initial?.image && <img src={`${API_BASE}${API_BASE}/${initial.image}`} className="w-24 h-16 object-cover rounded mb-2"/>}
             <input type="file" accept="image/*" className="input-field" onChange={e => setImage(e.target.files[0])}/>
           </div>
           <label className="flex items-center gap-2 cursor-pointer">
@@ -98,7 +99,7 @@ export default function AdminGpEvents() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map(item => (
             <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-              {item.image && <img src={`http://localhost:5000/${item.image}`} className="w-full h-36 object-cover"/>}
+              {item.image && <img src={`${API_BASE}${API_BASE}/${item.image}`} className="w-full h-36 object-cover"/>}
               <div className="p-4">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">

@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { useLang } from '../context/LanguageContext';
@@ -58,7 +59,7 @@ export default function DistinguishedPersons() {
             {filtered.map(item => (
               <div key={item.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col items-center text-center hover:shadow-md transition-shadow">
                 {item.photo
-                  ? <img src={`http://localhost:5000/${item.photo}`} alt={item.name} className="w-20 h-20 object-cover rounded-full border-4 border-purple-100 mb-3"/>
+                  ? <img src={`${API_BASE}${API_BASE}/${item.photo}`} alt={item.name} className="w-20 h-20 object-cover rounded-full border-4 border-purple-100 mb-3"/>
                   : <div className="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-2xl mb-3">{item.name?.[0]}</div>
                 }
                 <h3 className="font-bold text-gray-800 text-sm leading-tight">{item.name}</h3>

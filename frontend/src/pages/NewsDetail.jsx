@@ -1,3 +1,4 @@
+import { API_BASE } from '../utils/config';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useLang } from '../context/LanguageContext';
@@ -34,14 +35,14 @@ export default function NewsDetail() {
       <div className="max-w-4xl mx-auto px-4 py-10">
         <div className="card p-8">
           {item.image && (
-            <img src={`http://localhost:5000${item.image}`} alt="" className="w-full h-64 object-cover rounded-xl mb-8"/>
+            <img src={`${API_BASE}${item.image}`} alt="" className="w-full h-64 object-cover rounded-xl mb-8"/>
           )}
           <div className="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-wrap text-base">
             {lang === 'mr' ? item.content_mr : item.content_en}
           </div>
           {item.document_url && (
             <div className="mt-8 pt-6 border-t">
-              <a href={`http://localhost:5000${item.document_url}`} target="_blank" rel="noopener noreferrer"
+              <a href={`${API_BASE}${item.document_url}`} target="_blank" rel="noopener noreferrer"
                 className="btn-primary inline-flex items-center gap-2">
                 <FiDownload/> {t.common.download} PDF
               </a>
